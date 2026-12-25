@@ -103,7 +103,7 @@ export function write(list: OutData[]) {
 
 function select(where: string, params?: SQLQueryBindings[]): Hospital[]{
   const db = new Database(DB);
-  const query = db.query(`SELECT * FROM hospitals where ${where}`);
+  const query = db.query(`SELECT * FROM hospitals where ${where} order by ken_code, ten_code, id`);
   let res;
   if(params){
     res = query.all(...params) as Hospital[];
